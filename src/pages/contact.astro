@@ -46,7 +46,9 @@ import { site } from '../data/site';
             </div>
           </div>
 
-          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <!-- spam trap: a hidden checkbox (Web3Forms' 'botcheck'). Browser autofill never ticks it,
+               unlike the old hidden 'company' text field, which autofill could fill and so silently block real messages. -->
+          <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none" />
           <button class="btn" type="submit">Send message <Icon name="arrow" /></button>
           <p class="form-note">We only use your details to reply to your message.</p>
           <div class="form-status" id="form-status" role="status" hidden></div>
@@ -94,7 +96,7 @@ import { site } from '../data/site';
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    if (d.company) return; // honeypot: real visitors never fill this in
+    if (d.botcheck) return; // spam trap: only bots tick the hidden checkbox
     if ((d.arrival && !d.departure) || (!d.arrival && d.departure)) { say('Please fill in both an arrival and a departure date, or leave both empty.', true); return; }
     if (d.arrival && d.departure <= d.arrival) { say('Please choose a departure date after your arrival date.', true); return; }
 

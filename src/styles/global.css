@@ -355,7 +355,6 @@ dialog.lightbox::backdrop { background: rgba(8, 14, 10, 0.94); }
 .field textarea { min-height: 130px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--pool); background: #fff; }
 .field input:user-invalid { border-color: #c2452d; }
-.hp { position: absolute; left: -9999px; }
 .form-note { font-size: 0.9rem; color: var(--muted); margin: 14px 0 0; }
 .form-status { margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: var(--pool-soft); }
 .form-status[hidden] { display: none; }
