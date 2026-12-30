@@ -9,6 +9,7 @@ from PIL import Image, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 SRC = ROOT / "Foto's "
+EDITED = ROOT / "Foto's zomer bewerkt"  # retouched versions; same number replaces the original
 OUT = ROOT / "Instagram"
 OUT.mkdir(exist_ok=True)
 
@@ -30,7 +31,7 @@ POSTS = [
 ]
 
 for name, n, cx in POSTS:
-    im = ImageOps.exif_transpose(Image.open(SRC / f"{n}.jpg")).convert("RGB")
+    im = ImageOps.exif_transpose(Image.open(EDITED / f"{n}.jpg" if (EDITED / f"{n}.jpg").exists() else SRC / f"{n}.jpg")).convert("RGB")
     w, h = im.size
     cw = round(h * 3 / 4)
     left = min(max(round(w * cx - cw / 2), 0), w - cw)

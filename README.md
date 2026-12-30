@@ -15,6 +15,8 @@ Static site built with [Astro](https://astro.build). No database, no server: `np
 
 Change `season` at the top of `src/data/site.ts` to `'summer'` or `'winter'`, then publish. It swaps the home page photo and text, the order of the gallery and the link preview image. Winter photos live in `../Foto's winter`, numbered from 101.
 
+Retouched summer photos live in `../Foto's zomer bewerkt` and replace the original with the same number. The originals in `../Foto's ` are never changed.
+
 ## Where things live
 
 - `src/data/site.ts`: prices, guest numbers, contact details, menu. **Change facts here.**
