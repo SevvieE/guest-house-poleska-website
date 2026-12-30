@@ -11,6 +11,10 @@ Static site built with [Astro](https://astro.build). No database, no server: `np
 | `npm run build` | Build the finished site into `dist/` |
 | `npm run photos` | Re-create the web-sized photos from `../Foto's ` (run after adding or replacing photos) |
 
+## Switching between summer and winter
+
+Change `season` at the top of `src/data/site.ts` to `'summer'` or `'winter'`, then publish. It swaps the home page photo and text, the order of the gallery and the link preview image. Winter photos live in `../Foto's winter`, numbered from 101.
+
 ## Where things live
 
 - `src/data/site.ts`: prices, guest numbers, contact details, menu. **Change facts here.**

@@ -1,6 +1,11 @@
 // One place for the facts that appear all over the site.
 // Anything marked TODO is a placeholder that still needs a real value.
 
+// Switches the home page, gallery order and link preview between the two looks.
+// Change to 'summer' in spring and publish.
+export const season: 'summer' | 'winter' = 'winter';
+export const isWinter = (season as string) === 'winter';
+
 export const site = {
   name: 'Guest House Poleska',
   tagline: 'A one-of-a-kind wooden cabin on a natural pool, in the mountains of Montenegro.',

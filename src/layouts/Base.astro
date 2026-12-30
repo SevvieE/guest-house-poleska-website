@@ -1,13 +1,13 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { site, nav } from '../data/site';
+import { site, nav, isWinter } from '../data/site';
 
 interface Props { title?: string; description?: string; schema?: object[]; }
 const { title, description = site.tagline, schema = [] } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Mountain cabin with natural pool, Montenegro`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/og.jpg', Astro.site).href;
+const ogImage = new URL(isWinter ? '/og-winter.jpg' : '/og.jpg', Astro.site).href;
 const path = Astro.url.pathname;
 
 const jsonLd = {

@@ -1,6 +1,7 @@
 import manifest from './photo-manifest.json';
+import { isWinter } from './site';
 
-export type Category = 'outdoors' | 'living' | 'rooms' | 'sauna';
+export type Category = 'outdoors' | 'living' | 'rooms' | 'sauna' | 'winter';
 
 export interface Photo {
   id: number;
@@ -47,6 +48,12 @@ const meta: Record<number, [Category, string]> = {
   34: ['outdoors', 'The cabin seen from the meadow above'],
   35: ['outdoors', 'The picnic area with a fire pit, under the trees'],
   36: ['outdoors', 'A small waterfall and clear pool in the stream'],
+  101: ['winter', 'The snowy garden and valley on a clear winter day'],
+  102: ['winter', 'The cabin and covered terrace after fresh snow'],
+  103: ['winter', 'The cabin with a snow-covered roof beside the frozen pool'],
+  104: ['winter', 'Low winter sun over the cabin, the frozen pool and the valley'],
+  105: ['winter', 'The cabin, the frozen pool and the main house in the snow'],
+  106: ['winter', 'The covered outdoor kitchen surrounded by snow'],
 };
 
 export const photos: Record<number, Photo> = Object.fromEntries(
@@ -56,7 +63,10 @@ export const photos: Record<number, Photo> = Object.fromEntries(
   }),
 );
 
-export const gallery: Photo[] = Object.values(photos);
+// The gallery opens with these; everything else follows in numerical order.
+const featured = isWinter ? [102, 104, 101, 103, 106, 105, 13, 9, 23, 27, 2, 8] : [];
+const rest = Object.keys(photos).map(Number).filter((id) => !featured.includes(id));
+export const gallery: Photo[] = [...featured, ...rest].map((id) => photos[id]);
 
 /** srcset for one photo; widths match scripts/optimize-photos.py */
 export function srcset(id: number) {

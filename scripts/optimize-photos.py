@@ -1,4 +1,4 @@
-"""Turn the original photos in ../Foto's into web-sized WebP files.
+"""Turn the original photos in ../Foto's and ../Foto's winter into web-sized WebP files.
 
 Writes public/img/<n>-<width>.webp for every photo and a manifest
 (src/data/photo-manifest.json) with the aspect ratio and an average colour
@@ -12,6 +12,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT.parent / "Foto's "
+WINTER = ROOT.parent / "Foto's winter"  # numbered from 101 so the ids never clash
 OUT = ROOT / "public" / "img"
 MANIFEST = ROOT / "src" / "data" / "photo-manifest.json"
 WIDTHS = [640, 1280, 1920]
@@ -19,7 +20,7 @@ WIDTHS = [640, 1280, 1920]
 OUT.mkdir(parents=True, exist_ok=True)
 manifest = {}
 
-for path in sorted(SRC.glob("*.jpg"), key=lambda p: int(re.sub(r"\D", "", p.stem) or 0)):
+for path in sorted([*SRC.glob("*.jpg"), *WINTER.glob("*.jpg")], key=lambda p: int(re.sub(r"\D", "", p.stem) or 0)):
     n = path.stem
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     w, h = im.size
@@ -34,10 +35,14 @@ for path in sorted(SRC.glob("*.jpg"), key=lambda p: int(re.sub(r"\D", "", p.stem
         scaled.save(target, "WEBP", quality=78, method=6)
     print("photo", n, f"{w}x{h}", manifest[n]["color"])
 
-# 1200x630 social preview from the hero photo
-hero = ImageOps.exif_transpose(Image.open(SRC / "1.jpg")).convert("RGB")
-og = ImageOps.fit(hero, (1200, 630), Image.LANCZOS, centering=(0.5, 0.55))
-og.save(ROOT / "public" / "og.jpg", "JPEG", quality=82)
+# 1200x630 social previews, one per season
+for source, name, centering in [
+    (SRC / "1.jpg", "og.jpg", (0.5, 0.55)),
+    (WINTER / "102.jpg", "og-winter.jpg", (0.5, 0.45)),
+]:
+    hero = ImageOps.exif_transpose(Image.open(source)).convert("RGB")
+    og = ImageOps.fit(hero, (1200, 630), Image.LANCZOS, centering=centering)
+    og.save(ROOT / "public" / name, "JPEG", quality=82)
 
 MANIFEST.write_text(json.dumps(manifest, indent=1))
 print("done:", len(manifest), "photos")
